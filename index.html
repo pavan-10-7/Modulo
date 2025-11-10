@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modal Window Demo</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #2f8f2f, #4fa84f);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 60px;
+    }
+
+    .btns {
+      display: flex;
+      gap: 20px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 18px;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      background: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    /* Modal Background */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(6px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Modal Box */
+    .modal {
+      background: white;
+      width: 50%;
+      padding: 25px 35px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+      position: relative;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 28px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="btns">
+    <button class="open" data-id="1">Show modal 1</button>
+    <button class="open" data-id="2">Show modal 2</button>
+    <button class="open" data-id="3">Show modal 3</button>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="modal" id="modal">
+      <span class="close" id="closeBtn">×</span>
+      <h2 id="modalTitle">I'm a modal window 😍</h2>
+      <p id="modalContent">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const openButtons = document.querySelectorAll('.open');
+    const overlay = document.getElementById('overlay');
+    const closeBtn = document.getElementById('closeBtn');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalContent = document.getElementById('modalContent');
+
+    const modalTexts = {
+      1: {
+        title: "I'm a modal window 😍",
+        text: "This is the content for Modal 1. You can customize it!"
+      },
+      2: {
+        title: "Modal Window 2",
+        text: "This is the second modal. Lorem ipsum dolor sit amet, consectetur." 
+      },
+      3: {
+        title: "Third Modal Box",
+        text: "Here is Modal 3's content. Write whatever you want here."
+      }
+    };
+
+    openButtons.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const id = this.getAttribute('data-id');
+        modalTitle.textContent = modalTexts[id].title;
+        modalContent.textContent = modalTexts[id].text;
+        overlay.style.display = 'flex';
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      overlay.style.display = 'none';
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') overlay.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>
